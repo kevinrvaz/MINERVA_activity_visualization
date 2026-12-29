@@ -1,0 +1,478 @@
+.brain-scene {
+  container-type: size;
+}
+.region-map {
+  position: absolute;
+  inset: max(106px, 18%) 4.5% max(80px, 15%);
+  display: flex;
+  justify-content: space-between;
+  z-index: 2;
+  pointer-events: none;
+  cursor: default;
+}
+.region-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.region-side:nth-child(2) {
+  align-items: flex-end;
+}
+.region {
+  position: relative;
+  color: var(--tint);
+  max-width: 240px;
+  pointer-events: auto;
+}
+.region-side:first-child .region:not(:nth-child(2), .open) {
+  margin-left: 5.5cqw;
+}
+.region-side:nth-child(2) .region:not(:nth-child(2), .open) {
+  margin-right: 5.5cqw;
+}
+.region-title {
+  padding: 10px 11px;
+  min-height: 40px;
+  background: linear-gradient(105deg, #07121ff5, #0b1c2ced);
+  border-radius: 9px;
+  color: #dff3ff;
+  border: 1px solid color-mix(in srgb, var(--tint) 33%, #091528);
+  font: 580 clamp(13px, 1.48cqw, 16px)/1.14 var(--title);
+  letter-spacing: -0.018em;
+  box-shadow:
+    0 3px 17px #02081340,
+    inset 0 0 13px #68ccff08;
+}
+.region-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--tint);
+}
+.region-title .disclosure {
+  color: #8caec3;
+  transition: transform 0.2s;
+}
+.region.open .disclosure {
+  transform: rotate(180deg);
+}
+.region.lit .region-title {
+  border-color: #ffaf6b99;
+}
+.region.lit .region-icon {
+  color: #ffaf6b;
+}
+.region.current .region-title {
+  background: linear-gradient(110deg, #331c13ef, #17181bfa);
+  color: #ffd0a3;
+  border-color: #ffab5e;
+  box-shadow:
+    0 0 22px #ff7d2e24,
+    inset 0 0 15px #e3822e1e;
+}
+.region[data-highlight] .region-title {
+  background: color-mix(in srgb, var(--tint) 20%, #071627);
+  border-color: var(--tint);
+  color: #fff;
+  box-shadow:
+    0 0 19px color-mix(in srgb, var(--tint) 24%, transparent),
+    inset 0 0 10px color-mix(in srgb, var(--tint) 12%, transparent);
+}
+.region[data-highlight].current .region-title {
+  color: #ffe0b9;
+}
+.region[data-highlight] .disclosure {
+  color: var(--tint);
+}
+.brain-scene[data-highlight] .region:not([data-highlight], .current, .open) .region-title {
+  opacity: 0.7;
+}
+.region-side:nth-child(2) .region-title {
+  margin-left: auto;
+}
+.region-caption,
+.compact-caption {
+  color: #ffcc9b;
+  width: max-content;
+  text-shadow:
+    0 1px 4px #000,
+    0 0 8px #010f1f;
+  font-size: clamp(12px, 1.23cqw, 14px);
+  font-weight: 540;
+  line-height: 1.35;
+  padding: 5px 7px;
+  background: #071321b8;
+  border-radius: 5px;
+}
+.region-caption {
+  position: absolute;
+  margin-top: 4px;
+  pointer-events: none;
+}
+.region-side:nth-child(2) .region-caption {
+  right: 0;
+}
+.compact-caption {
+  display: none;
+}
+.region.open .region-caption {
+  position: static;
+  margin-top: 3px;
+}
+.region-side:nth-child(2) .region.open .region-caption {
+  margin-left: auto;
+}
+.members {
+  margin-top: 5px;
+  display: grid;
+  width: clamp(192px, 23cqw, 225px);
+  background: #071421f7;
+  border: 1px solid color-mix(in srgb, var(--tint) 35%, #071b28);
+  box-shadow: 0 9px 34px #01050d60;
+  border-radius: 11px;
+  padding: 4px;
+}
+.members button {
+  text-align: left;
+  color: #e4f3ff;
+  font-size: 13px;
+  gap: 9px;
+  padding: 8px 9px;
+  line-height: 1.25;
+  border-radius: 7px;
+}
+.members span {
+  flex: 1;
+}
+.members svg {
+  color: var(--tint);
+}
+.members small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+  margin-top: 2px;
+  color: #a0b7cb;
+}
+.members button.carrying {
+  background: #2b211f;
+}
+.members .carrying svg {
+  color: #ffb570;
+}
+.members button:is([data-pointed], :focus-visible) {
+  background: color-mix(in srgb, var(--tint) 18%, #071421);
+  box-shadow: inset 3px 0 0 var(--tint);
+}
+.region-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke-width: 1;
+  filter: drop-shadow(0 0 2px #031024b0);
+}
+.region-leaders path.highlight {
+  filter: drop-shadow(0 1px 1px #041121) drop-shadow(0 0 4px #7beeffaa);
+}
+.signal-packet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  will-change: transform;
+  pointer-events: none;
+  color: #ffe1bb;
+  background: #1c1513ea;
+  padding: 4px 6px 4px 7px;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 570;
+  gap: 5px;
+  border: 1px solid #ffb66e9e;
+  border-radius: 15px;
+  box-shadow: 0 0 12px #ff7c292e;
+}
+.signal-packet svg {
+  color: #ffb475;
+}
+.packet-direction {
+  transform: rotate(var(--direction));
+}
+.pixel-glyph,
+.vector-glyph {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  color: #ffb475;
+}
+.pixel-glyph {
+  display: grid;
+  grid-template-columns: repeat(3, 3px);
+}
+.pixel-glyph i {
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+}
+.pixel-glyph i:nth-child(2n) {
+  opacity: 0.48;
+}
+.vector-glyph i {
+  width: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.brain-scene:not([data-labels='auto']) :is(.signal-packet, .region-leaders) {
+  display: none;
+}
+.brain-scene .brain-node[aria-current] i:after {
+  border-width: 1.5px;
+}
+.brain-node i svg {
+  display: none;
+}
+.brain-scene[data-highlight] .brain-node:not([data-highlight], .active) i {
+  opacity: 0.44;
+}
+.brain-scene .brain-node[data-highlight]:not([data-crowded]) i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: min(var(--badge-size), var(--badge-limit, 26px));
+  height: min(var(--badge-size), var(--badge-limit, 26px));
+  border: 1.5px solid var(--tint);
+  background: #061627;
+  color: var(--tint);
+  box-shadow:
+    0 0 0 1.5px #041226c9,
+    0 0 9px var(--tint);
+}
+.brain-node[data-highlight]:not([data-crowded]) i svg {
+  display: block;
+  width: 65%;
+  height: 65%;
+}
+.brain-node[data-highlight]:not([data-crowded]) i:before {
+  display: none;
+}
+.brain-node[data-highlight] i:after {
+  inset: -5px;
+  border-color: #fff;
+}
+.brain-scene .brain-node[data-highlight][data-pointed] i {
+  color: #052039;
+  border-color: white;
+  background: var(--tint);
+  box-shadow:
+    0 0 0 2px #011327,
+    0 0 14px 2px var(--tint);
+}
+.brain-scene[data-labels='auto'] .brain-node span {
+  width: max-content;
+  max-width: min(248px, 76cqw);
+  white-space: normal;
+  text-align: left;
+  pointer-events: none;
+}
+.brain-scene[data-flight] {
+  pointer-events: none;
+}
+.brain-scene :is(.region-map, .region-leaders, .annotations, .signal-packet, .leaders) {
+  transition: opacity 0.24s;
+}
+.brain-scene[data-flight] :is(.region-map, .region-leaders, .annotations, .signal-packet, .leaders) {
+  opacity: 0;
+}
+.brain-scene[data-flight='in'] canvas {
+  opacity: 0.1;
+  transition: opacity 0.15s 0.29s ease-in;
+}
+.network-app:not(.reduced) .stage-window {
+  animation: enterNetwork 0.36s ease-out;
+}
+@keyframes enterNetwork {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.links button[data-flow] small em {
+  display: block;
+  font-style: normal;
+  color: #ffb475;
+}
+@container (max-width: 1050px) or (max-height: 625px) {
+  .region-map {
+    inset: 103px 2.5% 90px;
+  }
+  .region-title {
+    font-size: 13px;
+    min-height: 34px;
+    padding: 7px 9px;
+    gap: 6px;
+  }
+  .region-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .members button {
+    padding: 6px 8px;
+  }
+  .members {
+    width: 190px;
+  }
+  .region-caption {
+    font-size: 11px;
+  }
+}
+@container (max-width: 690px) or (max-height: 495px) {
+  .region-map {
+    inset: max(83px, 14%) 3.2% max(89px, 14%);
+    display: grid;
+    grid-template-columns: max-content 1fr max-content;
+    grid-template-rows: max-content 1fr max-content;
+    align-items: center;
+    justify-items: center;
+  }
+  .region-side {
+    display: contents;
+  }
+  .region-map .region-side .region {
+    position: static;
+    margin: 0;
+  }
+  .region-side:first-child .region:first-child {
+    grid-area: 1 / 1;
+  }
+  .region-side:first-child .region:nth-child(2) {
+    grid-area: 3 / 1;
+  }
+  .region-side:first-child .region:nth-child(3) {
+    grid-area: 3 / 2;
+  }
+  .region-side:nth-child(2) .region:first-child {
+    grid-area: 1 / 3;
+  }
+  .region-side:nth-child(2) .region:nth-child(2) {
+    grid-area: 1 / 2;
+  }
+  .region-side:nth-child(2) .region:nth-child(3) {
+    grid-area: 3 / 3;
+  }
+  .region-title {
+    padding: 7px;
+    gap: 5px;
+    min-height: 33px;
+    font-size: 12px;
+  }
+  .region-caption {
+    display: none;
+  }
+  .compact-caption {
+    display: block;
+    position: absolute;
+    bottom: -30px;
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .members {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: min(208px, 46cqw);
+    box-shadow: 0 0 46px #021126c4;
+    max-height: calc(100% - 76px);
+    overflow: auto;
+    margin-top: 0;
+    z-index: 1;
+  }
+  .members[data-dock='left'] {
+    right: auto;
+    left: 0;
+  }
+  .members[data-dock='bottom'] {
+    top: auto;
+    bottom: 39px;
+    right: 50%;
+    transform: translateX(50%);
+    width: min(92cqw, 418px);
+    grid-template-columns: 1fr 1fr;
+  }
+  .members button {
+    min-height: 42px;
+    padding: 5px;
+    gap: 5px;
+    font-size: 12px;
+    white-space: normal;
+  }
+  .signal-packet {
+    font-size: 10px;
+    gap: 3px;
+  }
+  .signal-packet svg {
+    width: 12px;
+  }
+}
+@container (min-width: 520px) and (max-width: 690px) {
+  .region-map {
+    top: max(91px, 14%);
+  }
+}
+@container (max-width: 450px) {
+  .brain-scene .brain-node {
+    width: 24px;
+    height: 24px;
+    --badge-limit: 20px;
+  }
+  .members button svg:last-child {
+    display: none;
+  }
+  .signal-packet .packet-name {
+    display: none;
+  }
+  .region-title {
+    border-radius: 6px;
+    padding: 6px;
+    gap: 4px;
+  }
+  .region-title .disclosure {
+    display: none;
+  }
+  .region-icon {
+    width: 15px;
+    height: 15px;
+  }
+}
+@container (max-width: 355px) {
+  .region-map {
+    left: 1.5%;
+    right: 1.5%;
+  }
+  .region-title {
+    font-size: 11px;
+    padding: 4px;
+    gap: 3px;
+  }
+  .region-icon {
+    width: 13px;
+    height: 13px;
+  }
+}
+@media (max-width: 685px) {
+  .brain-app:not(.expanded):not(.presentation) .stage-window:has([data-labels='auto']) {
+    height: clamp(480px, 122vw, 586px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .network-app .stage-window {
+    animation: none;
+  }
+}

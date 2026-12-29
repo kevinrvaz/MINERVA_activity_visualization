@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="106" viewBox="0 0 160 106" aria-label="Right illustration" role="img">
+<path d="M0 0H160V106H0Z" fill="#4a627d">
+</path>
+<path d="M0 77H160V106H0Z" fill="#293348">
+</path>
+<path d="M0 77H160" stroke="#a2a9a7" stroke-width="4">
+</path>
+<g>
+<path d="M15 18H82V42H15Z" fill="#24334c" stroke="#b1ad9c" stroke-width="4">
+</path>
+<path d="M30 62V95M134 62V95" stroke="#a6775c" stroke-width="8">
+</path>
+<path d="M20 66L33 45H130L144 66V71H20Z" fill="#d1a07a">
+</path>
+<rect x="106" y="38" width="15" height="16" rx="3" fill="#e3e6da">
+</rect>
+<g fill="none" stroke="#ffe390" stroke-width="2.6">
+<circle cx="61" cy="55" r="5">
+</circle>
+<path d="m65 56 13 5 2-4m-15-4 13-5 2 3">
+</path>
+</g>
+<rect x="48" y="41" width="43" height="25" fill="none" stroke="#79ffce" stroke-dasharray="4 2" rx="3">
+</rect>
+</g>
+</svg>

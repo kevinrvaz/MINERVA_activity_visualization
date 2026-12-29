@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="106" viewBox="0 0 160 106" aria-label="Left illustration" role="img">
+<path d="M0 0H160V106H0Z" fill="#4a627d">
+</path>
+<path d="M0 77H160V106H0Z" fill="#293348">
+</path>
+<path d="M0 77H160" stroke="#a2a9a7" stroke-width="4">
+</path>
+<g>
+<path d="M18 11H97V64H18Z" fill="#85d9eb" stroke="#d5e1e3" stroke-width="4">
+</path>
+<path d="M19 53L49 29L64 45L79 32L96 49V63H19Z" fill="#6595ad">
+</path>
+<path d="M18 37H96M58 10V65" stroke="#d5e1e3" stroke-width="3">
+</path>
+<path d="M112 63H144L139 89H117Z" fill="#ed9675">
+</path>
+<path d="M127 63V17" stroke="#354d47" stroke-width="3">
+</path>
+<g>
+<ellipse fill="#75c596" cx="116" cy="24" rx="14" ry="6" transform="rotate(30 116 24)">
+</ellipse>
+<ellipse fill="#9ed7a0" cx="138" cy="16" rx="13" ry="6" transform="rotate(-30 138 16)">
+</ellipse>
+</g>
+<g>
+<ellipse fill="#75c596" cx="116" cy="37" rx="14" ry="6" transform="rotate(30 116 37)">
+</ellipse>
+<ellipse fill="#9ed7a0" cx="138" cy="29" rx="13" ry="6" transform="rotate(-30 138 29)">
+</ellipse>
+</g>
+<g>
+<ellipse fill="#75c596" cx="116" cy="50" rx="14" ry="6" transform="rotate(30 116 50)">
+</ellipse>
+<ellipse fill="#9ed7a0" cx="138" cy="42" rx="13" ry="6" transform="rotate(-30 138 42)">
+</ellipse>
+</g>
+</g>
+</svg>
